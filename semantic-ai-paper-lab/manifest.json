@@ -1,0 +1,10 @@
+{
+  "id": "semantic-ai-paper-lab",
+  "name": "Paper Lab",
+  "version": "2.0.2",
+  "minAppVersion": "1.4.0",
+  "description": "Independent Semantic AI fork with formal paper records in Reading view.",
+  "author": "YellowKidokc",
+  "authorUrl": "https://github.com/YellowKidokc",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,1548 @@
+/* Paper Lab
+
+   All colours come from Obsidian's theme variables, so light and dark themes
+   and community themes are handled without any per-theme overrides here.
+
+   Categories are user-defined, so their colours are addressed by palette slot
+   (data-color="1" … "8") rather than by category name.
+*/
+
+.theme-light,
+.theme-dark {
+  --semantic-ai-paper-lab-1: var(--color-blue);
+  --semantic-ai-paper-lab-2: var(--color-orange);
+  --semantic-ai-paper-lab-3: var(--color-green);
+  --semantic-ai-paper-lab-4: var(--color-purple);
+  --semantic-ai-paper-lab-5: var(--color-cyan);
+  --semantic-ai-paper-lab-6: var(--color-pink);
+  --semantic-ai-paper-lab-7: var(--color-yellow);
+  --semantic-ai-paper-lab-8: var(--color-red);
+}
+
+/* Colour swatches, badges, and summary tiles all read the same slot. */
+.semantic-ai-paper-lab-tag-type[data-color="1"],
+.semantic-ai-paper-lab-tag-badge[data-color="1"],
+.semantic-ai-paper-lab-badge[data-color="1"],
+.pl-type-badge[data-color="1"],
+.semantic-ai-paper-lab-color-swatch[data-color="1"] { background-color: var(--semantic-ai-paper-lab-1); }
+
+.semantic-ai-paper-lab-tag-type[data-color="2"],
+.semantic-ai-paper-lab-tag-badge[data-color="2"],
+.semantic-ai-paper-lab-badge[data-color="2"],
+.pl-type-badge[data-color="2"],
+.semantic-ai-paper-lab-color-swatch[data-color="2"] { background-color: var(--semantic-ai-paper-lab-2); }
+
+.semantic-ai-paper-lab-tag-type[data-color="3"],
+.semantic-ai-paper-lab-tag-badge[data-color="3"],
+.semantic-ai-paper-lab-badge[data-color="3"],
+.pl-type-badge[data-color="3"],
+.semantic-ai-paper-lab-color-swatch[data-color="3"] { background-color: var(--semantic-ai-paper-lab-3); }
+
+.semantic-ai-paper-lab-tag-type[data-color="4"],
+.semantic-ai-paper-lab-tag-badge[data-color="4"],
+.semantic-ai-paper-lab-badge[data-color="4"],
+.pl-type-badge[data-color="4"],
+.semantic-ai-paper-lab-color-swatch[data-color="4"] { background-color: var(--semantic-ai-paper-lab-4); }
+
+.semantic-ai-paper-lab-tag-type[data-color="5"],
+.semantic-ai-paper-lab-tag-badge[data-color="5"],
+.semantic-ai-paper-lab-badge[data-color="5"],
+.pl-type-badge[data-color="5"],
+.semantic-ai-paper-lab-color-swatch[data-color="5"] { background-color: var(--semantic-ai-paper-lab-5); }
+
+.semantic-ai-paper-lab-tag-type[data-color="6"],
+.semantic-ai-paper-lab-tag-badge[data-color="6"],
+.semantic-ai-paper-lab-badge[data-color="6"],
+.pl-type-badge[data-color="6"],
+.semantic-ai-paper-lab-color-swatch[data-color="6"] { background-color: var(--semantic-ai-paper-lab-6); }
+
+.semantic-ai-paper-lab-tag-type[data-color="7"],
+.semantic-ai-paper-lab-tag-badge[data-color="7"],
+.semantic-ai-paper-lab-badge[data-color="7"],
+.pl-type-badge[data-color="7"],
+.semantic-ai-paper-lab-color-swatch[data-color="7"] { background-color: var(--semantic-ai-paper-lab-7); }
+
+.semantic-ai-paper-lab-tag-type[data-color="8"],
+.semantic-ai-paper-lab-tag-badge[data-color="8"],
+.semantic-ai-paper-lab-badge[data-color="8"],
+.pl-type-badge[data-color="8"],
+.semantic-ai-paper-lab-color-swatch[data-color="8"] { background-color: var(--semantic-ai-paper-lab-8); }
+
+.semantic-ai-paper-lab-summary-item[data-color="1"] { border-left-color: var(--semantic-ai-paper-lab-1); }
+.semantic-ai-paper-lab-summary-item[data-color="2"] { border-left-color: var(--semantic-ai-paper-lab-2); }
+.semantic-ai-paper-lab-summary-item[data-color="3"] { border-left-color: var(--semantic-ai-paper-lab-3); }
+.semantic-ai-paper-lab-summary-item[data-color="4"] { border-left-color: var(--semantic-ai-paper-lab-4); }
+.semantic-ai-paper-lab-summary-item[data-color="5"] { border-left-color: var(--semantic-ai-paper-lab-5); }
+.semantic-ai-paper-lab-summary-item[data-color="6"] { border-left-color: var(--semantic-ai-paper-lab-6); }
+.semantic-ai-paper-lab-summary-item[data-color="7"] { border-left-color: var(--semantic-ai-paper-lab-7); }
+.semantic-ai-paper-lab-summary-item[data-color="8"] { border-left-color: var(--semantic-ai-paper-lab-8); }
+
+/* Keyboard focus is always visible, and never shown for mouse clicks. */
+.semantic-ai-paper-lab-settings-tab button:focus-visible,
+.semantic-ai-paper-lab-settings-tab select:focus-visible,
+.semantic-ai-paper-lab-settings-tab input:focus-visible,
+.semantic-ai-paper-lab-settings-tab textarea:focus-visible,
+.semantic-ai-paper-lab-settings-tab summary:focus-visible,
+.semantic-ai-paper-lab-map-view button:focus-visible,
+.semantic-ai-paper-lab-tracker-tab:focus-visible,
+.semantic-ai-paper-lab-file-link:focus-visible,
+.semantic-ai-paper-lab-folder-item:focus-visible,
+.pl-step-file-link:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+/* Touch targets stay large enough to hit on a phone or tablet. */
+.semantic-ai-paper-lab-main-tab-btn,
+.semantic-ai-paper-lab-tracker-tab,
+.semantic-ai-paper-lab-folder-item,
+.semantic-ai-paper-lab-copy-btn,
+.semantic-ai-paper-lab-toggle-code {
+  min-height: 44px;
+}
+
+@media (pointer: fine) {
+  .semantic-ai-paper-lab-main-tab-btn,
+  .semantic-ai-paper-lab-tracker-tab,
+  .semantic-ai-paper-lab-copy-btn,
+  .semantic-ai-paper-lab-toggle-code {
+    min-height: 32px;
+  }
+}
+
+/* Settings widgets added by this plugin. */
+.semantic-ai-paper-lab-provider-block {
+  border-left: 2px solid var(--background-modifier-border);
+  padding-left: var(--size-4-3);
+  margin-bottom: var(--size-4-4);
+}
+
+.semantic-ai-paper-lab-provider-block.is-active {
+  border-left-color: var(--interactive-accent);
+}
+
+.semantic-ai-paper-lab-category-item {
+  position: relative;
+  padding-left: var(--size-4-4);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.semantic-ai-paper-lab-color-swatch {
+  position: absolute;
+  left: 0;
+  top: var(--size-4-4);
+  width: var(--size-4-2);
+  height: var(--size-4-2);
+  border-radius: var(--radius-s);
+  background-color: var(--interactive-accent);
+}
+
+.semantic-ai-paper-lab-category-details > summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  padding: var(--size-4-1) 0;
+}
+
+.semantic-ai-paper-lab-topic-item .setting-item-control {
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+
+.semantic-ai-paper-lab-wide-input {
+  width: 100%;
+  min-width: 12rem;
+}
+
+.semantic-ai-paper-lab-mono-input {
+  font-family: var(--font-monospace-theme);
+}
+
+.semantic-ai-paper-lab-tag-topics {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+/* File links are buttons so they can be reached by keyboard; make them read
+   as links. */
+.semantic-ai-paper-lab-file-link,
+.pl-step-file-link {
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  color: var(--text-accent);
+  cursor: pointer;
+  font-size: inherit;
+  text-align: left;
+}
+
+.semantic-ai-paper-lab-file-link:hover,
+.pl-step-file-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ===== Tab Navigation ===== */
+.semantic-ai-paper-lab-tabs,
+.semantic-ai-paper-lab-main-tabs {
+  margin-top: 1rem;
+}
+
+.semantic-ai-paper-lab-tab-nav,
+.semantic-ai-paper-lab-main-tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.semantic-ai-paper-lab-tab-btn,
+.semantic-ai-paper-lab-main-tab-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.semantic-ai-paper-lab-tab-btn:hover,
+.semantic-ai-paper-lab-main-tab-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.semantic-ai-paper-lab-tab-btn.active,
+.semantic-ai-paper-lab-main-tab-btn.active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.semantic-ai-paper-lab-tab-panel,
+.semantic-ai-paper-lab-main-tab-panel {
+  display: none;
+}
+
+.semantic-ai-paper-lab-tab-panel.active,
+.semantic-ai-paper-lab-main-tab-panel.active {
+  display: block;
+}
+
+/* ===== Prompt Editor ===== */
+.semantic-ai-paper-lab-prompt-status {
+  font-size: 0.85rem;
+  color: var(--text-success);
+  margin-bottom: 1rem;
+}
+
+.semantic-ai-paper-lab-prompt-status.custom {
+  color: var(--text-accent);
+}
+
+.semantic-ai-paper-lab-default-prompt {
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+}
+
+.semantic-ai-paper-lab-default-prompt summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.semantic-ai-paper-lab-default-prompt pre {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: var(--background-primary);
+  border-radius: var(--radius-s);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ===== Custom Classifiers ===== */
+.semantic-ai-paper-lab-classifier-list {
+  margin: 1rem 0;
+}
+
+.semantic-ai-paper-lab-classifier-item {
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+  margin-bottom: 0.5rem;
+}
+
+.semantic-ai-paper-lab-classifier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.semantic-ai-paper-lab-classifier-keyword {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.semantic-ai-paper-lab-classifier-status {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-s);
+}
+
+.semantic-ai-paper-lab-classifier-status.enabled {
+  background: var(--background-modifier-success);
+  color: var(--text-success);
+}
+
+.semantic-ai-paper-lab-classifier-status.disabled {
+  background: var(--background-modifier-error);
+  color: var(--text-error);
+}
+
+.semantic-ai-paper-lab-classifier-prompt {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.semantic-ai-paper-lab-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ===== Result Modals ===== */
+.semantic-ai-paper-lab-result-modal,
+.semantic-ai-paper-lab-batch-modal,
+.semantic-ai-paper-lab-estimate-modal,
+.semantic-ai-paper-lab-selection-modal {
+  max-width: 600px;
+}
+
+.semantic-ai-paper-lab-file-path {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.semantic-ai-paper-lab-result-summary {
+  background: var(--background-secondary);
+  padding: 1rem;
+  border-radius: var(--radius-m);
+  margin-bottom: 1rem;
+}
+
+.semantic-ai-paper-lab-result-summary h4 {
+  margin-top: 0;
+}
+
+.semantic-ai-paper-lab-result-summary ul {
+  margin: 0.5rem 0 0 1.5rem;
+  padding: 0;
+}
+
+/* ===== Tag Preview ===== */
+.semantic-ai-paper-lab-tag-preview {
+  margin-top: 1rem;
+}
+
+.semantic-ai-paper-lab-preview-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.semantic-ai-paper-lab-preview-tag {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  margin-bottom: 0.25rem;
+}
+
+.semantic-ai-paper-lab-tag-type {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-s);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 500;
+}
+
+
+.semantic-ai-paper-lab-tag-label {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.semantic-ai-paper-lab-more {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+/* ===== Actions ===== */
+.semantic-ai-paper-lab-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.semantic-ai-paper-lab-quick-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.semantic-ai-paper-lab-quick-actions button {
+  font-size: 0.85rem;
+}
+
+/* ===== Batch Processing ===== */
+.semantic-ai-paper-lab-batch-summary,
+.semantic-ai-paper-lab-estimate {
+  background: var(--background-secondary);
+  padding: 1rem;
+  border-radius: var(--radius-m);
+  margin-bottom: 1rem;
+}
+
+.semantic-ai-paper-lab-file-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+}
+
+.semantic-ai-paper-lab-file-list ul {
+  margin: 0.5rem 0 0 1.5rem;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.semantic-ai-paper-lab-progress {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+}
+
+.semantic-ai-paper-lab-progress.hidden {
+  display: none;
+}
+
+.semantic-ai-paper-lab-progress-results {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.semantic-ai-paper-lab-progress-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.25rem 0;
+  font-size: 0.85rem;
+}
+
+.semantic-ai-paper-lab-progress-file {
+  flex: 1;
+  font-family: var(--font-monospace);
+}
+
+.semantic-ai-paper-lab-progress-counts {
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-progress-error {
+  color: var(--text-error);
+}
+
+.semantic-ai-paper-lab-complete {
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background: var(--background-modifier-success);
+  border-radius: var(--radius-s);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ===== Mermaid View ===== */
+.semantic-ai-paper-lab-empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-header {
+  padding: 1rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.semantic-ai-paper-lab-header h4 {
+  margin: 0;
+}
+
+.semantic-ai-paper-lab-summary {
+  padding: 1rem;
+}
+
+.semantic-ai-paper-lab-summary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.semantic-ai-paper-lab-summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  border-left: 3px solid var(--background-modifier-border);
+  min-width: 80px;
+}
+
+.semantic-ai-paper-lab-count {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--interactive-accent);
+}
+
+.semantic-ai-paper-lab-type {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-diagram {
+  padding: 1rem;
+  background: var(--background-secondary);
+  margin: 1rem;
+  border-radius: var(--radius-m);
+}
+
+.semantic-ai-paper-lab-toggle-code {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.semantic-ai-paper-lab-code {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: var(--background-primary);
+  border-radius: var(--radius-s);
+  font-size: 0.8rem;
+  overflow-x: auto;
+}
+
+.semantic-ai-paper-lab-code.hidden {
+  display: none;
+}
+
+/* ===== Tag Tree ===== */
+.semantic-ai-paper-lab-tag-list {
+  padding: 1rem;
+}
+
+.semantic-ai-paper-lab-tag-tree {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.semantic-ai-paper-lab-tag-tree ul {
+  list-style: none;
+  padding-left: 1.5rem;
+  margin: 0.25rem 0;
+}
+
+.semantic-ai-paper-lab-tag-item {
+  padding: 0.5rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  margin-bottom: 0.25rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.semantic-ai-paper-lab-tag-badge {
+  font-size: 0.7rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-s);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 500;
+}
+
+
+.semantic-ai-paper-lab-tag-label {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.semantic-ai-paper-lab-tag-uuid {
+  font-family: var(--font-monospace);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ===== Settings Specific ===== */
+.semantic-ai-paper-lab-recommendations table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.semantic-ai-paper-lab-recommendations th,
+.semantic-ai-paper-lab-recommendations td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.semantic-ai-paper-lab-recommendations th {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-phase2-note {
+  padding: 1rem;
+  background: var(--background-modifier-warning);
+  border-radius: var(--radius-m);
+  margin-bottom: 1rem;
+}
+
+.semantic-ai-paper-lab-sync-guide {
+  background: var(--background-secondary);
+  padding: 1rem;
+  border-radius: var(--radius-m);
+  margin-top: 1rem;
+}
+
+.semantic-ai-paper-lab-sync-guide ol {
+  margin: 0.5rem 0 0 1.5rem;
+  padding: 0;
+}
+
+.semantic-ai-paper-lab-estimate-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.semantic-ai-paper-lab-preview {
+  background: var(--background-secondary) !important;
+  padding: 1rem !important;
+  border-radius: var(--radius-m) !important;
+}
+
+/* ===== Type Selection ===== */
+.semantic-ai-paper-lab-type-selection {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.semantic-ai-paper-lab-type-selection .setting-item {
+  border-bottom: none;
+  padding: 0.25rem 0;
+}
+
+/* ===== Concept Tracker ===== */
+.semantic-ai-paper-lab-tracker-header {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.semantic-ai-paper-lab-tracker-tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.semantic-ai-paper-lab-tracker-tab {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-tracker-tab:hover {
+  background: var(--background-modifier-hover);
+}
+
+.semantic-ai-paper-lab-tracker-tab.active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.semantic-ai-paper-lab-tracker-content {
+  padding: 1rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 150px);
+}
+
+.semantic-ai-paper-lab-tracker-section {
+  margin-bottom: 1.5rem;
+}
+
+.semantic-ai-paper-lab-tracker-section h4 {
+  margin: 0 0 0.75rem 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.semantic-ai-paper-lab-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem;
+}
+
+.semantic-ai-paper-lab-info-item {
+  background: var(--background-secondary);
+  padding: 0.75rem;
+  border-radius: var(--radius-s);
+}
+
+.semantic-ai-paper-lab-info-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.semantic-ai-paper-lab-info-value {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Concept List */
+.semantic-ai-paper-lab-concept-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.semantic-ai-paper-lab-concept-list.scrollable {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.semantic-ai-paper-lab-concept-item {
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  padding: 0.5rem 0.75rem;
+}
+
+.semantic-ai-paper-lab-concept-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.semantic-ai-paper-lab-concept-badges {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.semantic-ai-paper-lab-badge {
+  font-size: 0.65rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-s);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 500;
+}
+
+
+.semantic-ai-paper-lab-concept-label {
+  flex: 1;
+  font-weight: 500;
+}
+
+.semantic-ai-paper-lab-concept-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-concept-details {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.semantic-ai-paper-lab-concept-details summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-occurrence-list {
+  margin: 0.5rem 0 0 1rem;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.semantic-ai-paper-lab-occurrence-list li {
+  margin-bottom: 0.25rem;
+}
+
+.semantic-ai-paper-lab-file-link {
+  color: var(--text-accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.semantic-ai-paper-lab-file-link:hover {
+  text-decoration: underline;
+}
+
+.semantic-ai-paper-lab-occ-type {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.semantic-ai-paper-lab-related {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.semantic-ai-paper-lab-first-seen {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-muted {
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-count-info {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* Relations */
+.semantic-ai-paper-lab-relation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.semantic-ai-paper-lab-relation-list.scrollable {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.semantic-ai-paper-lab-relation-item {
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.semantic-ai-paper-lab-strength {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-s);
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+.semantic-ai-paper-lab-strength.strong {
+  background: var(--background-modifier-success);
+  color: var(--text-success);
+}
+
+.semantic-ai-paper-lab-strength.medium {
+  background: var(--background-modifier-warning);
+  color: var(--text-warning);
+}
+
+.semantic-ai-paper-lab-strength.weak {
+  background: var(--background-secondary-alt);
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-relation-files {
+  font-size: 0.9rem;
+}
+
+.semantic-ai-paper-lab-shared-concepts {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Search */
+.semantic-ai-paper-lab-search-box {
+  margin-bottom: 1rem;
+}
+
+.semantic-ai-paper-lab-search-input {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+}
+
+.semantic-ai-paper-lab-search-results {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* Index Modal */
+.semantic-ai-paper-lab-index-modal {
+  max-width: 500px;
+}
+
+.semantic-ai-paper-lab-estimate-section {
+  background: var(--background-secondary);
+  padding: 1rem;
+  border-radius: var(--radius-m);
+  margin: 1rem 0;
+}
+
+.semantic-ai-paper-lab-estimate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.semantic-ai-paper-lab-estimate-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.semantic-ai-paper-lab-estimate-label {
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-estimate-value {
+  font-weight: 500;
+}
+
+.semantic-ai-paper-lab-index-warning {
+  background: var(--background-modifier-warning);
+  padding: 1rem;
+  border-radius: var(--radius-m);
+  margin: 1rem 0;
+}
+
+.semantic-ai-paper-lab-index-warning p {
+  margin: 0.5rem 0;
+}
+
+.semantic-ai-paper-lab-cost-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.semantic-ai-paper-lab-index-info {
+  margin: 1rem 0;
+}
+
+.semantic-ai-paper-lab-index-info ul {
+  margin: 0.5rem 0 0 1.5rem;
+  padding: 0;
+}
+
+/* Progress Modal */
+.semantic-ai-paper-lab-progress-modal {
+  max-width: 400px;
+}
+
+.semantic-ai-paper-lab-progress-status {
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.semantic-ai-paper-lab-progress-bar-container {
+  height: 8px;
+  background: var(--background-secondary);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.semantic-ai-paper-lab-progress-bar {
+  /* The plugin sets --semantic-ai-paper-lab-progress; the width rule lives here. */
+  width: var(--semantic-ai-paper-lab-progress, 0%);
+  height: 100%;
+  background: var(--interactive-accent);
+  transition: width 0.3s ease;
+}
+
+.semantic-ai-paper-lab-progress-bar.complete {
+  background: var(--text-success);
+}
+
+.semantic-ai-paper-lab-current-file {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: var(--font-monospace);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.semantic-ai-paper-lab-index-stats {
+  background: var(--background-secondary);
+  padding: 1rem;
+  border-radius: var(--radius-m);
+  margin: 1rem 0;
+}
+
+.semantic-ai-paper-lab-index-stats p {
+  margin: 0.25rem 0;
+}
+
+/* Folder Selection Modal */
+.semantic-ai-paper-lab-folder-modal {
+  max-width: 400px;
+}
+
+.semantic-ai-paper-lab-folder-list {
+  max-height: 400px;
+  overflow-y: auto;
+  margin: 1rem 0;
+}
+
+.semantic-ai-paper-lab-folder-item {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 0.25rem;
+  background: var(--background-secondary);
+  border: none;
+  border-radius: var(--radius-s);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-monospace);
+  font-size: 0.85rem;
+}
+
+.semantic-ai-paper-lab-folder-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.semantic-ai-paper-lab-cancel-btn {
+  margin-top: 0.5rem;
+}
+
+/* Tracker Filter */
+.semantic-ai-paper-lab-tracker-controls {
+  margin-bottom: 1rem;
+}
+
+.semantic-ai-paper-lab-type-filter {
+  padding: 0.5rem;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+/* ======================== */
+/* Concept Journey View     */
+/* ======================== */
+
+.pl-concept-journey-view {
+  padding: 1rem;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.pl-journey-header {
+  margin-bottom: 1.5rem;
+}
+
+.pl-journey-header h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.25rem;
+}
+
+.pl-journey-subtitle {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Search Section */
+.pl-journey-search-section {
+  margin-bottom: 1.5rem;
+}
+
+.pl-journey-search-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.pl-journey-search-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  font-size: 1rem;
+}
+
+.pl-journey-search-btn {
+  padding: 0.5rem 1rem;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.pl-journey-search-btn:hover {
+  background: var(--interactive-accent-hover);
+}
+
+/* Alias Section */
+.pl-journey-alias-section {
+  margin-top: 0.75rem;
+}
+
+.pl-alias-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.pl-alias-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.pl-alias-add-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.pl-alias-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pl-alias-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  font-size: 0.85rem;
+}
+
+.pl-alias-remove {
+  cursor: pointer;
+  color: var(--text-muted);
+  margin-left: 0.25rem;
+}
+
+.pl-alias-remove:hover {
+  color: var(--text-error);
+}
+
+.pl-alias-input-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.pl-alias-input {
+  flex: 1;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  font-size: 0.85rem;
+}
+
+.pl-alias-confirm-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+/* Journey Timeline */
+.pl-journey-timeline-container {
+  margin-bottom: 1.5rem;
+}
+
+.pl-journey-placeholder,
+.pl-journey-loading,
+.pl-journey-no-results,
+.pl-journey-error {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+}
+
+.pl-journey-error {
+  color: var(--text-error);
+}
+
+.pl-journey-summary {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+}
+
+.pl-journey-summary h4 {
+  margin: 0 0 0.5rem 0;
+}
+
+.pl-journey-summary p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Action Buttons */
+.pl-journey-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.pl-journey-action-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.pl-journey-action-btn:hover {
+  background: var(--background-secondary);
+}
+
+.pl-journey-action-btn.analyze-btn {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
+}
+
+.pl-journey-action-btn.analyze-btn:hover {
+  background: var(--interactive-accent-hover);
+}
+
+.pl-journey-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Timeline Steps */
+.pl-journey-timeline {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.pl-timeline-step {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.pl-step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 30px;
+}
+
+.pl-step-number {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pl-step-line {
+  flex: 1;
+  width: 2px;
+  background: var(--background-modifier-border);
+  margin-top: 0.5rem;
+}
+
+.pl-timeline-step:last-child .pl-step-line {
+  display: none;
+}
+
+.pl-step-content {
+  flex: 1;
+  padding: 0.75rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+  border-left: 3px solid var(--interactive-accent);
+}
+
+.pl-step-file-header {
+  margin-bottom: 0.5rem;
+}
+
+.pl-step-file-link {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-accent);
+}
+
+.pl-step-file-link:hover {
+  text-decoration: underline;
+}
+
+.pl-step-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.pl-type-badge {
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-s);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.pl-type-count {
+  opacity: 0.7;
+}
+
+.pl-step-labels {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Related Concepts */
+.pl-journey-related {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+}
+
+.pl-journey-related h5 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.pl-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pl-related-tag {
+  padding: 0.25rem 0.5rem;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pl-related-tag:hover {
+  background: var(--background-modifier-hover);
+  border-color: var(--interactive-accent);
+}
+
+/* Analysis Container */
+.pl-journey-analysis-container {
+  display: none;
+}
+
+.pl-journey-analysis-container.visible {
+  display: block;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.pl-analysis-header h4 {
+  margin: 0 0 1rem 0;
+}
+
+.pl-analysis-loading {
+  padding: 1rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.pl-analysis-error {
+  color: var(--text-error);
+  padding: 1rem;
+}
+
+.pl-analysis-section {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.pl-analysis-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.pl-analysis-section h5 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.pl-narrative-text {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.pl-analysis-section.contradictions h5 {
+  color: var(--text-error);
+}
+
+.pl-analysis-section.gaps h5 {
+  color: var(--text-warning);
+}
+
+.pl-analysis-section.suggestions h5 {
+  color: var(--text-success);
+}
+
+.pl-analysis-section ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.pl-analysis-section li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.pl-analysis-section li:last-child {
+  margin-bottom: 0;
+}
+
+/* ======================== */
+/* Copy Button Styling      */
+/* ======================== */
+
+.semantic-ai-paper-lab-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.semantic-ai-paper-lab-header-row h4 {
+  margin: 0;
+  flex: 1;
+}
+
+.semantic-ai-paper-lab-copy-btn {
+  padding: 0.4rem 0.75rem;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.semantic-ai-paper-lab-copy-btn:hover {
+  background: var(--interactive-accent-hover);
+  transform: translateY(-1px);
+}
+
+.semantic-ai-paper-lab-copy-btn:active {
+  transform: translateY(0);
+}
+
+/* Prompt workbench: native details/summary controls retain keyboard behavior. */
+.semantic-ai-paper-lab-workbench { padding: var(--size-4-4); overflow: auto; }
+.semantic-ai-paper-lab-workbench pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40vh; overflow: auto; padding: var(--size-4-3); background: var(--background-secondary); }
+.semantic-ai-paper-lab-workbench .semantic-ai-paper-lab-classifier-item { border: var(--border-width) solid var(--background-modifier-border); border-radius: var(--radius-m); padding: var(--size-4-3); margin-block: var(--size-4-3); }
+.semantic-ai-paper-lab-workbench summary { cursor: pointer; font-weight: var(--font-semibold); min-height: var(--size-4-8); }
+.semantic-ai-paper-lab-workbench-groups { display: flex; flex-wrap: wrap; gap: var(--size-4-2); }
+.semantic-ai-paper-lab-workbench button[aria-pressed="true"] { background: var(--interactive-accent); color: var(--text-on-accent); }
+.semantic-ai-paper-lab-workbench .setting-item { flex-wrap: wrap; gap: var(--size-4-2); }
+.semantic-ai-paper-lab-workbench .setting-item-control { flex-wrap: wrap; }
+.semantic-ai-paper-lab-workbench :is(button, input, textarea, select, summary):focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.semantic-ai-paper-lab-workbench :is(button, summary) { min-height: 44px; }
+.semantic-ai-paper-lab-clue { background: var(--background-modifier-hover); color: var(--text-normal); text-decoration: underline dotted var(--text-accent); text-underline-offset: 0.2em; }
+.semantic-ai-paper-lab-clue-writing { background: var(--text-highlight-bg); }
+.semantic-ai-paper-lab-clue-story { text-decoration-color: var(--color-purple); }
+.semantic-ai-paper-lab-clue-claims { text-decoration-color: var(--color-orange); }
+.semantic-ai-paper-lab-clue-canon { text-decoration-color: var(--color-blue); }
+
+.semantic-ai-paper-lab-map-view { overflow-y: auto; }
+.semantic-ai-paper-lab-map-view .semantic-ai-paper-lab-map-actions { display: flex; flex-wrap: wrap; gap: var(--size-4-2); }
+.semantic-ai-paper-lab-map-view .semantic-ai-paper-lab-map-path { overflow-wrap: anywhere; font-size: var(--font-ui-small); color: var(--text-muted); }
+.semantic-ai-paper-lab-map-view .semantic-ai-paper-lab-rendered-map { overflow-x: auto; }
+.semantic-ai-paper-lab-map-view .semantic-ai-paper-lab-rendered-map svg { max-width: 100%; height: auto; }
+.semantic-ai-paper-lab-map-view .semantic-ai-paper-lab-tag-item { display: block; overflow-wrap: anywhere; }
+.semantic-ai-paper-lab-map-view .semantic-ai-paper-lab-tag-item > button { display: block; margin-top: var(--size-4-2); }
+.semantic-ai-paper-lab-map-view button, .pl-concept-journey-view button { min-height: 44px; }
+.pl-concept-journey-view .pl-step-file-link { white-space: normal; overflow-wrap: anywhere; text-align: start; }
+.pl-concept-journey-view :is(button, input):focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+
+.paper-lab-record{margin:3em auto;padding:1.4em;border-top:2px solid #c5a061;background:var(--background-secondary);border-radius:10px;color:var(--text-normal)}
+.paper-lab-record small{font:12px var(--font-monospace);color:var(--text-muted)}
+.paper-lab-record h2{font-family:Georgia,serif}
+.paper-lab-record details{margin:10px 0;padding:12px 16px;background:var(--background-primary);border-left:3px solid #7197cc;border-radius:5px}
+.paper-lab-record details:nth-of-type(3n){border-color:#c5a061}
+.paper-lab-record details:nth-of-type(3n+1){border-color:#439f91}
+.paper-lab-record summary{cursor:pointer;font-weight:600}
+.paper-lab-record details div,.paper-lab-record pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}

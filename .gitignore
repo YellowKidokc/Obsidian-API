@@ -1,0 +1,7 @@
+**/data.json
+**/records/
+**/concept-registry.json
+**/supra-infraque-graph.json
+**/.env*
+**/*.bak
+**/node_modules/
