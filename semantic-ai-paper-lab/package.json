@@ -1,0 +1,14 @@
+{
+  "name": "paper-lab-publishing",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "ajv": "8.21.0",
+    "esbuild": "0.28.2",
+    "markdown-it": "15.3.0",
+    "parse5": "7.3.0"
+  }
+}

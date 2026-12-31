@@ -1,0 +1,149 @@
+{
+  "schema": "paper-lab/2",
+  "source": "# The two lamps\n\nAt dusk, Mara lit a lamp in the window. Across the river someone answered with a second light.\n\n**Two lamps were burning.** That much she knew. Whether anyone had seen her was another question.\n\n> A reply, or only the hour?\n",
+  "sha256": "ea0aceaa2a9fbb0bf89c0257a36e5ffdb8c4f73be1e5559017dc67b2f8b2c2a9",
+  "identity": {
+    "id": "FP.LAMPS.01",
+    "title": "The two lamps",
+    "version": "1",
+    "canon": "draft",
+    "genre": "Fiction · synthetic test fixture",
+    "questions": [
+      {
+        "level": "paper",
+        "location": "whole",
+        "existence": "Two lights",
+        "distinction": "Signal or coincidence?",
+        "relation": "Across the river",
+        "orientation": "Contact"
+      }
+    ]
+  },
+  "purpose": {
+    "question": "Does timing establish intent?",
+    "answer": "The story leaves intent open."
+  },
+  "position": {
+    "scope": "Narrative coherence",
+    "nonClaims": "No historical event is asserted."
+  },
+  "definitions": [
+    {
+      "id": "DEF-001",
+      "term": "Answer",
+      "meaning": "A deliberate reply",
+      "exclusions": "Mere sequence",
+      "meaningShift": "The narrator interprets the light before Mara does."
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLS-001",
+      "quote": "Two lamps were burning.",
+      "location": "Paragraph 2",
+      "formulation": "There were two lit lamps.",
+      "support": [
+        "EVD-001"
+      ],
+      "status": "examining"
+    },
+    {
+      "id": "CLS-002",
+      "quote": "someone answered",
+      "dependencies": [
+        "CLS-001"
+      ],
+      "formulation": "The second light was a reply.",
+      "status": "open"
+    }
+  ],
+  "spine": [
+    {
+      "id": "SPN-001",
+      "targets": [
+        "CLS-002"
+      ],
+      "notes": "Awaiting registry."
+    }
+  ],
+  "orbits": {
+    "operator": "Mara",
+    "readout": "Light",
+    "boundary": "What Mara sees",
+    "invariant": "Distance",
+    "transition": "Ignition",
+    "state": "Two lights",
+    "unanswered": "Was it intentional?"
+  },
+  "hypotheses": [
+    {
+      "id": "HYP-001",
+      "hypothesis": "The second light was deliberate."
+    }
+  ],
+  "derivations": [
+    {
+      "id": "DRV-001",
+      "status": "not-applicable",
+      "gaps": "No inference of intent from timing alone."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EVD-001",
+      "claims": [
+        "CLS-001"
+      ],
+      "kind": "Internal textual witness",
+      "citation": "Paragraph 2"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "MAP-001",
+      "kind": "analogy",
+      "fromDomain": "Light",
+      "toDomain": "Conversation",
+      "lost": "Intent"
+    }
+  ],
+  "rivals": [
+    {
+      "id": "RIV-001",
+      "position": "Both households light lamps at dusk."
+    }
+  ],
+  "falsifiers": [
+    {
+      "id": "KILL-01",
+      "claim": "CLS-002",
+      "observation": "A timed switch with no human observer.",
+      "status": "untested"
+    }
+  ],
+  "connections": [
+    {
+      "id": "REL-001",
+      "from": "CLS-002",
+      "to": "CLS-001",
+      "kind": "DEPENDS_ON"
+    }
+  ],
+  "ruling": {
+    "open": "Intent remains uncertain."
+  },
+  "reviews": [
+    {
+      "id": "REV-001",
+      "kind": "AI",
+      "reviewer": "Synthetic example",
+      "version": "1",
+      "date": "2026-01-01",
+      "blind": true,
+      "criticisms": "The word “answered” implies intent.",
+      "targets": [
+        "CLS-002"
+      ]
+    }
+  ]
+}
