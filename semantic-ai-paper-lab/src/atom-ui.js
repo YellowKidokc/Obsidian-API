@@ -1,4 +1,5 @@
 const A = require('./atoms')
+const W = require('./word-index')
 const { hash, validate, fresh, copy, ensure } = require('./record')
 const { privateEdition } = require('./portable')
 const { review, scan, transfer } = require('./reasoning')
@@ -123,6 +124,7 @@ function installAtoms(plugin, helpers) {
       callback: () => Promise.resolve().then(run).catch(report),
     })
   }
+  const words = W.watch(plugin, { button, modal, report, command, find, root })
   async function browse() {
     const { map } = await catalog()
     const m = modal('ATOMS · usage index'),
@@ -178,11 +180,8 @@ function installAtoms(plugin, helpers) {
   }
   async function localAnalysis(text) {
     const { map } = await catalog()
-    const matches = map.subjects.filter(({ x, s }) =>
-      [x.label, s.label, x.atom_id, s.sense_id].some(
-        (t) => t && text.toLowerCase().includes(t.toLowerCase()),
-      ),
-    )
+    const all = await candidatesFor(map, text)
+    const matches = all.filter((c) => c.hit)
     return [
       'Possible matches · confirm each meaning',
       ...matches.map(
@@ -203,6 +202,29 @@ function installAtoms(plugin, helpers) {
         .filter((x) => /\b(must|may|if|therefore|because)\b/i.test(x))
         .map((s) => 'Check scope and force · ' + s),
     ].join('\n')
+  }
+  async function candidatesFor(map, quote) {
+    const { subjects, tree } = await words.library()
+    const known = subjects.flatMap((x) =>
+      x.senses.map((s) => ({ x, s, p: 'Starter catalog · ' + x.atom_id })),
+    )
+    const hits = new Set(W.scan(quote, tree).flatMap((h) => h.ids))
+    const seen = new Set()
+    return [...map.subjects, ...known]
+      .filter(({ x, s }) => {
+        const key = pretty([x.atom_id, x.statement, s])
+        if (seen.has(key)) return false
+        seen.add(key)
+        return true
+      })
+      .map((c) => ({
+        ...c,
+        hit:
+          hits.has(c.x.atom_id) ||
+          [c.x.label, c.s.label, c.x.atom_id, c.s.sense_id].some(
+            (t) => t && quote.toLowerCase().includes(t.toLowerCase()),
+          ),
+      }))
   }
   async function find(editor) {
     const from = editor.getCursor('from'),
@@ -272,13 +294,15 @@ function installAtoms(plugin, helpers) {
     ])
     const reason = field(el, 'Bridge or correction rationale')
     const support = field(el, 'Exact supporting sentence for bridge')
-    const seen = new Set()
-    const candidates = map.subjects.filter(({ x, s }) => {
-      const key = pretty([x.atom_id, x.statement, s])
-      if (seen.has(key)) return false
-      seen.add(key)
-      return true
+    const candidates = await candidatesFor(map, quote)
+    const matches = candidates.filter((c) => c.hit)
+    const filter = el.createEl('label', {
+      text: 'Show only possible matches (' + matches.length + ')',
     })
+    const only = filter.createEl('input', { type: 'checkbox' })
+    only.checked = !!matches.length
+    choices.parentElement.before(filter)
+    only.onchange = options
     function selected() {
       return candidates[Number(choices.value)]
     }
@@ -314,12 +338,7 @@ function installAtoms(plugin, helpers) {
       choices.empty()
       choices.createEl('option', { text: 'Choose explicitly', value: '' })
       const q = search.value.toLowerCase()
-      const score = ({ x, s }) =>
-        [x.label, s.label].some(
-          (t) => t && quote.toLowerCase().includes(t.toLowerCase()),
-        )
-          ? 1
-          : 0
+      const score = (c) => Number(c.hit)
       candidates
         .map((c, i) => ({ c, i }))
         .sort((a, b) => score(b.c) - score(a.c))
@@ -327,7 +346,10 @@ function installAtoms(plugin, helpers) {
           const text = [x.label, s.sense_id, s.label, s.definition, p].join(
             ' · ',
           )
-          if (text.toLowerCase().includes(q))
+          if (
+            (q || !only.checked || candidates[i].hit) &&
+            text.toLowerCase().includes(q)
+          )
             choices.createEl('option', { text, value: String(i) })
         })
       display()
@@ -820,7 +842,14 @@ function installAtoms(plugin, helpers) {
     else m.contentEl.createEl('p', { text: 'No new findings.' })
     m.open()
   })
-  installMenus(plugin, { ...helpers, find, browse, localAnalysis })
+  installMenus(plugin, {
+    ...helpers,
+    find,
+    browse,
+    localAnalysis,
+    browseWords: words.browseWords,
+    reviewWords: words.review,
+  })
   return () => {
     cached = null
   }

@@ -12,6 +12,7 @@ for id in semantic-ai semantic-ai-paper-lab; do
   mkdir "$vault/.obsidian/plugins/$id"
   cp "$id"/{main.js,manifest.json,styles.css} "$vault/.obsidian/plugins/$id/"
 done
+if [ -n "${ATOM_CATALOG:-}" ]; then cp "$ATOM_CATALOG" "$vault/.obsidian/plugins/semantic-ai-paper-lab/atom-catalog.json"; fi
 echo '["semantic-ai","semantic-ai-paper-lab"]' > "$vault/.obsidian/community-plugins.json"
 echo '# Scratch note' > "$vault/Test.md"
 "${OBSIDIAN_BIN:-/workspace/.obsidian-host/opt/Obsidian/obsidian}" --ozone-platform=headless --disable-gpu --remote-debugging-port=0 >"$run/obsidian.log" 2>&1 &
@@ -165,8 +166,9 @@ with sync_playwright() as pw:
  e("app.workspace.activeLeaf.view.editor.setSelection({line:0,ch:16},{line:0,ch:30})")
  assert e("app.commands.executeCommandById('semantic-ai-paper-lab:find-atom')")
  p.locator('.modal textarea').first.wait_for()
+ import re
  def control(label,tag='textarea'):
-  return p.locator('.modal label').filter(has_text=label).locator(tag).first
+  return p.locator('.modal label').filter(has_text=re.compile('^'+re.escape(label))).locator(tag).first
  control('Decision','select').select_option(label='New candidate')
  control('Subject or claim').fill('Loss')
  control('Complete sentence').fill('Grief can follow a loss.')
@@ -190,4 +192,27 @@ with sync_playwright() as pw:
  p.get_by_text('Return to ATOMS',exact=True).click()
  p.locator('.workspace-leaf.mod-active .paper-lab-record summary').filter(has_text='Atoms ·').first.wait_for()
  print('Selection, confirmed save, exact second occurrence and return passed')
+ if os.environ.get("ATOM_CATALOG"):
+  e("""async()=>{const f=await app.vault.create('Grace.md','Start');await app.workspace.getLeaf(true).openFile(f);await app.vault.modify(f,'Grace is graceful. GRACE.')}""")
+  p.wait_for_timeout(3300)
+  sightings=list((records/'sightings').glob('*.json'))
+  path=next(f for f in sightings if json.loads(f.read_text())['path']=='Grace.md')
+  data=json.loads(path.read_text())
+  assert [h['word'] for h in data['hits']]==['Grace','GRACE']
+  assert data['hits'][0]['candidates']==data['hits'][1]['candidates']>0
+  assert e("app.commands.executeCommandById('semantic-ai-paper-lab:atom-word-history')")
+  p.get_by_text('Grace.md · 2 recorded',exact=False).click()
+  p.get_by_text('GRACE · line 1',exact=False).last.click()
+  p.get_by_text('Confirm atom choice').wait_for()
+  assert e("app.workspace.activeLeaf.view.editor.getSelection()")=='GRACE'
+  assert control('Decision','select').input_value()=='Unsure'
+  assert json.loads(path.read_text())==data
+  control('Existing subject and meaning','select').select_option(index=1)
+  p.get_by_text('Confirm atom choice').click()
+  p.locator('.modal').wait_for(state='hidden')
+  rec=next(json.loads(f.read_text()) for f in records.glob('*.json') if 'Grace is graceful.' in f.read_text())
+  assert len(rec['atoms']['pending'])==1 and rec['atoms']['pending'][0]['start']==19
+  assert not rec['atoms']['occurrences']
+  assert (root/'vault/Grace.md').read_text()=='Grace is graceful. GRACE.'
+  print("Catalog scan, saved matches, second hit, explicit pending confirmation and unchanged prose passed")
 PY

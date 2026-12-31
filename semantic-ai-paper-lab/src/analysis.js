@@ -51,7 +51,16 @@ async function batch(jobs, input, store, refresh = false) {
 }
 function installMenus(
   plugin,
-  { button, modal, report, find, browse, localAnalysis },
+  {
+    button,
+    modal,
+    report,
+    find,
+    browse,
+    localAnalysis,
+    browseWords,
+    reviewWords,
+  },
 ) {
   const { app } = plugin,
     v = app.vault,
@@ -225,6 +234,8 @@ function installMenus(
     })
     group(menu, 'ATOMS', (sub) => {
       if (selected) add(sub, 'Find or create atom', () => find(editor))
+      add(sub, 'Review word matches on this page', () => reviewWords(file))
+      add(sub, 'Browse recorded word matches', browseWords)
       add(sub, 'Browse uses and questions', browse)
     })
     for (const job of extras.values())
